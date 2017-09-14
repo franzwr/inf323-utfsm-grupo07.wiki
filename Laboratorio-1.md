@@ -77,8 +77,7 @@ Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
 * Se agrega dentro del archivo nginx.repo
 
     name=nginx repo
-    baseurl=http://nginx.org/packages/centos/7/$basearch/
-    gpgcheck=0
-    enabled=1
+baseurl=http://nginx.org/packages/centos/7/$basearch/
+gpgcheck=0    enabled=1
 
 
