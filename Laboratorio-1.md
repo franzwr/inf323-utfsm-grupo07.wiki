@@ -68,3 +68,15 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 * Se agregan las llaves públicas usando `vim ~/.ssh/authorized_keys` (el archivo ya existe y los permisos se mantienen)
 * Se elimina el acceso por password en `/etc/ssh/ssh_config`, editando la línea 79: `PasswordAuthentication no`
 * Se verifica que sin la clave pública, no se permite el acceso.
+
+# Issue 6: Instalación de nginx
+
+Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
+
+* Se crea el archivo `nginx.repo` usando `touch /etc/yum.repos.d/nginx.repo`.
+* Se agrega dentro del archivo nginx.repo
+
+`name=nginx repo`
+`baseurl=http://nginx.org/packages/centos/7/$basearch/`
+`gpgcheck=0`
+`enabled=1`
