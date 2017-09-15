@@ -76,11 +76,11 @@ Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
 * Se crea el archivo `nginx.repo` usando `touch /etc/yum.repos.d/nginx.repo`.
 * Se agrega dentro del archivo nginx.repo
 
-> [nginx]
-> name=nginx repo
-> baseurl=http://nginx.org/packages/centos/7/$basearch/
-> gpgcheck=0
-> enabled=1
+      [nginx]
+      name=nginx repo
+      baseurl=http://nginx.org/packages/centos/7/$basearch/
+      gpgcheck=0
+      enabled=1
 
 * Se instala el paquete de nginx usando `yum install nginx`
 
