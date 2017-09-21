@@ -73,6 +73,8 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 
 Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Storage_Administration_Guide/ch-ext4.html
 
+Fuente: https://community.linuxmint.com/tutorial/view/1513
+
 * Se listan los discos con `lsblk`
 
       NAME                    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
