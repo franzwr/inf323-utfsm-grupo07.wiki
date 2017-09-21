@@ -187,3 +187,15 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 # Issue 7: -
 
 # Issue 8: Configuración de un serverblock
+
+sudo chown grupo07:grupo07 /srv/www/test
+sudo chmod -R 755 /srv/www/
+touch /srv/www/test/index.html
+nano /srv/www/test/index.html
+sudo mkdir /etc/nginx/sites-available
+sudo mkdir /etc/nginx/sites-enabled
+sudo nano /etc/nginx/nginx.conf
+sudo cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf
+sudo nano /etc/nginx/sites-available/example.com.conf
+sudo nano /etc/nginx/sites-available/test.conf
+
