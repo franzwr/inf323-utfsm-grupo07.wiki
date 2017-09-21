@@ -99,7 +99,7 @@ Fuente: https://community.linuxmint.com/tutorial/view/1513
       sdb                     ext4              b4adc88a-ea24-4811-beba-d3dbd79f5386   
       sr0 
 
-* Finalmente configuramos el auto-montado con `fstab`, para lo cual abrimos el archivo con `nano /etc/fstab` y agregamos la linea `/dev/sdb /srv/ ext4 defaults 0 0`. El archivo completo debería verse similar a esto:
+* Realizamos configuramos del automontado con `fstab`, para lo cual abrimos el archivo con `nano /etc/fstab` y agregamos la linea `/dev/sdb /srv/ ext4 defaults 0 0`. El archivo completo debería verse similar a esto:
 
       # /etc/fstab
       # Created by anaconda on Mon Dec 21 15:51:56 2015
@@ -112,7 +112,7 @@ Fuente: https://community.linuxmint.com/tutorial/view/1513
       /dev/mapper/centos--201512-swap swap                    swap    defaults        0 0
       /dev/sdb /srv/                                          ext4    defaults        0 0
 
-*Finalmente se reinicia la maquina, y posteriormente se comprueba que aparezca el punto de montaje del disco con `lsblk`
+* Finalmente se reinicia la maquina, y posteriormente se comprueba que aparezca el punto de montaje del disco con `lsblk`
 
       NAME                    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
       sda                       8:0    0   12G  0 disk 
@@ -120,7 +120,7 @@ Fuente: https://community.linuxmint.com/tutorial/view/1513
       └─sda2                    8:2    0 11,5G  0 part 
         ├─centos--201512-root 253:0    0 10,5G  0 lvm  /
         └─centos--201512-swap 253:1    0 1020M  0 lvm  [SWAP]
-      sdb                       8:16   0    5G  0 disk 
+      sdb                       8:16   0    5G  0 disk /srv
       sr0                      11:0    1 1024M  0 rom  
 
 
