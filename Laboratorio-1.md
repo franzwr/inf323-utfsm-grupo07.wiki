@@ -76,6 +76,7 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 # Issue 6: Instalación de nginx
 
 Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
+
 Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/chap-Managing_Services_with_systemd.html
 
 * Se crea el archivo `nginx.repo` usando `touch /etc/yum.repos.d/nginx.repo`.
