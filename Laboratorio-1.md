@@ -69,6 +69,10 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 * Se elimina el acceso por password en `/etc/ssh/ssh_config`, editando la línea 79: `PasswordAuthentication no`
 * Se verifica que sin la clave pública, no se permite el acceso.
 
+# Issue 5: Múltiples discos
+
+Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Storage_Administration_Guide/ch-ext4.html
+
 # Issue 6: Instalación de nginx
 
 Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
