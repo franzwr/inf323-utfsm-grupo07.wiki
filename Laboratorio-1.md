@@ -83,5 +83,18 @@ Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
       enabled=1
 
 * Se instala el paquete de nginx usando `yum install nginx`
+* Una vez instalado nginx se habilita el servicio `systemctl enable nginx` y lusgo se inicia `systemctl start nginx`
+* luego para comprobar el estado usamos `systemctl status nginx` el cual devuelve lo siguiente:
+      ● nginx.service - nginx - high performance web server
+         Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; vendor preset: disabled)
+         Active: active (running) since mar 2017-09-19 23:56:17 CLT; 1 day 16h ago
+           Docs: http://nginx.org/en/docs/
+        Process: 1326 ExecStart=/usr/sbin/nginx -c /etc/nginx/nginx.conf (code=exited, status=0/SUCCESS)
+        Process: 1259 ExecStartPre=/usr/sbin/nginx -t -c /etc/nginx/nginx.conf (code=exited, status=0/SUCCESS)
+       Main PID: 1337 (nginx)
+         CGroup: /system.slice/nginx.service
+                 ├─1337 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
+                 └─1341 nginx: worker process
 
+* Una vez realizado lo anterior abrimos el archivo que trae las configuraciones por defecto mediante `nano /etc/nginx/conf.d/default.conf` y se reemplaza la linea `server_name  localhost;` con `server_name grupo07.mosorio.me;` 
 
