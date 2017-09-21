@@ -73,6 +73,19 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 
 Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Storage_Administration_Guide/ch-ext4.html
 
+* Se listan los discos con `lsblk`
+
+      NAME                    MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+      sda                       8:0    0   12G  0 disk 
+      ├─sda1                    8:1    0  500M  0 part /boot
+      └─sda2                    8:2    0 11,5G  0 part 
+        ├─centos--201512-root 253:0    0 10,5G  0 lvm  /
+        └─centos--201512-swap 253:1    0 1020M  0 lvm  [SWAP]
+      sdb                       8:16   0    5G  0 disk /srv
+      sr0                      11:0    1 1024M  0 rom  
+
+
+
 # Issue 6: Instalación de nginx
 
 Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
