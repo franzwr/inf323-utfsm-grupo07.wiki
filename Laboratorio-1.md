@@ -85,6 +85,7 @@ Fuente: https://www.nginx.com/resources/wiki/start/topics/tutorials/install/
 * Se instala el paquete de nginx usando `yum install nginx`
 * Una vez instalado nginx se habilita el servicio `systemctl enable nginx` y lusgo se inicia `systemctl start nginx`
 * luego para comprobar el estado usamos `systemctl status nginx` el cual devuelve lo siguiente:
+
       ● nginx.service - nginx - high performance web server
          Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; vendor preset: disabled)
          Active: active (running) since mar 2017-09-19 23:56:17 CLT; 1 day 16h ago
