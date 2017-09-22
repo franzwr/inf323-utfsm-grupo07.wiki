@@ -155,8 +155,7 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
                  ├─1337 nginx: master process /usr/sbin/nginx -c /etc/nginx/nginx.conf
                  └─1341 nginx: worker process
 
-* Una vez realizado lo anterior abrimos el archivo que trae las configuraciones por defecto mediante `nano /etc/nginx/conf.d/default.conf` y se reemplaza la linea `server_name  localhost;` con `server_name grupo07.mosorio.me;` 
-* `curl grupo07.mosorio.me`
+* Una vez realizado lo anterior comprobamos que este todo en orden `curl localhost`
 
       <!DOCTYPE html>
       <html>
