@@ -187,14 +187,29 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 
 # Issue 8: Configuración de un serverblock
 
-sudo chown grupo07:grupo07 /srv/www/test
-sudo chmod -R 755 /srv/www/
-touch /srv/www/test/index.html
-nano /srv/www/test/index.html
-sudo mkdir /etc/nginx/sites-available
-sudo mkdir /etc/nginx/sites-enabled
-sudo nano /etc/nginx/nginx.conf
-sudo cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf
-sudo nano /etc/nginx/sites-available/example.com.conf
-sudo nano /etc/nginx/sites-available/test.conf
+* Se crea la carpeta donde estara nuestro codigo html `mkdir -p /var/www/example.com/html`
+* Cambiamos el dueño y grupo de la carpeta con `chown ngimx:nginx /srv/www/test`
+* Colocamos los permisos correctos a la carpeta `chmod -R 755 /srv/www/`
+* Creamos un archivo html de prueba `touch /srv/www/test/index.html
+* Editamos el archivo previamente creado usando `nano /srv/www/test/index.html` e incluimos el código html
+
+      <html>
+        <head>
+          <title>Grupo07 INF-323 2017-2</title>
+        </head>
+        <body>
+          <h1> :D!</h1>
+        </body>
+      </html>
+
+* Creamos las carpetas necesarias para el manejo de nuestros server blocks `mkdir /etc/nginx/sites-available` y `sudo mkdir /etc/nginx/sites-enabled`
+* Editamos el archivo `nginx.conf` usando `nano /etc/nginx/nginx.conf` , donde al final del bloque `html{}` incluimos estas lineas:
+
+      include /etc/nginx/sites-enabled/*.conf;
+      server_names_hash_bucket_size 64;
+
+Donde la primera instruccion hace que nginx busque server blocks en la carpeta sites-enables, mientras que la segunda aumenta la memoria asignada para manejar los domain names.
+ 
+* Se copia el default.conf en la carpeta sites-available como test.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf`
+
 
