@@ -190,7 +190,7 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 * Se crea la carpeta donde estara nuestro codigo html `mkdir -p /var/www/example.com/html`
 * Cambiamos el dueño y grupo de la carpeta con `chown ngimx:nginx /srv/www/test`
 * Colocamos los permisos correctos a la carpeta `chmod -R 755 /srv/www/`
-* Creamos un archivo html de prueba `touch /srv/www/test/index.html
+* Creamos un archivo HTML de prueba, usando `touch /srv/www/test/index.html`.
 * Editamos el archivo previamente creado usando `nano /srv/www/test/index.html` e incluimos el código html
 
       <html>
