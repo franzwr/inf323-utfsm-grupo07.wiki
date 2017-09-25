@@ -1,4 +1,4 @@
-# Issue #1: Hora y ntp
+# Issue 1: Hora y ntp
 
 Fuente: https://www.server-world.info/en/note?os=CentOS_7&p=ntp
 
@@ -212,4 +212,14 @@ Donde la primera instruccion hace que nginx busque server blocks en la carpeta s
  
 * Se copia el default.conf en la carpeta sites-available como test.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf`
 
+# Issue 9: Seguridad Mandatory Access Control
 
+Fuente: https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html-single/selinux_users_and_administrators_guide/
+
+Fuente: Documento sobre SELinux subido a plataforma Moodle.
+
+* Se utiliza `setenforce` con argumento `1` o `0` para activar o desactivar SELinux, respectivamenta. Finalmente se verifica mediante el comando `getenforce` que SELinux se encuentra activado.
+* Para el funcionamiento correcto de nginx, se cambia el policy de SELinux para el archivo `/srv/www/test/html/index.html`, mediante el comando
+```
+/sbin/restorecon -v /srv/www/test/html/index.html
+```
