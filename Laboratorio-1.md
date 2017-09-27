@@ -16,7 +16,22 @@ Fuente: https://www.server-world.info/en/note?os=CentOS_7&p=ntp
 * Se autoriza el servicio en el firewall mediante: `firewall-cmd --add-service=ntp --permanent`, `firewall-cmd --reload`
 * Se verifica el resultado con el comando `ntpq -p`.
 
-# Issue 2: -
+# Issue 2: Configuración de direcciones IP
+
+Fuente: Diapositiva "Red" y documento "ippublica" del ramo
+
+* Se editan los archivos de configuración para las interfaces
+  * `eth0` (privada) en `/etc/sysconfig/network-scripts/ifcfg-eth0`, y
+  * `eth1` (pública) en `/etc/sysconfig/network-scripts/ifcfg-eth1`
+
+  según las instrucciones en el documento de IPs entregado.
+
+* Se desactiva el servicio `NetworkManager`:
+
+      systemctl stop NetworkManager
+      systemctl disable NetworkManage
+
+* hostname
 
 # Issue 3: Configuración de repositorios
 
