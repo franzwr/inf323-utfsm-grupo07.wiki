@@ -20,6 +20,8 @@ Fuente: https://www.server-world.info/en/note?os=CentOS_7&p=ntp
 
 Fuente: Diapositiva "Red" y documento "ippublica" del ramo
 
+Fuente: http://www.itzgeek.com/how-tos/linux/centos-how-tos/change-hostname-in-centos-7-rhel-7.html
+
 * Se editan los archivos de configuración para las interfaces
   * `eth0` (privada) en `/etc/sysconfig/network-scripts/ifcfg-eth0`, y
   * `eth1` (pública) en `/etc/sysconfig/network-scripts/ifcfg-eth1`
@@ -31,7 +33,7 @@ Fuente: Diapositiva "Red" y documento "ippublica" del ramo
       systemctl stop NetworkManager
       systemctl disable NetworkManage
 
-* hostname
+* Se usa `hostnamectl` para cambiar el hostname de la máquina: `hostnamectl set-hostname grupo07-m1`
 
 # Issue 3: Configuración de repositorios
 
