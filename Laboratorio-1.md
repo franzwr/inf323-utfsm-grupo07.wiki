@@ -204,7 +204,9 @@ Fuente: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7
 
 # Issue 8: Configuración de un serverblock
 
-* Se crea la carpeta donde estara nuestro codigo html `mkdir -p /var/www/example.com/html`
+Fuente: https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-on-centos-7
+
+* Se crea la carpeta donde estará nuestro código html `mkdir -p /var/www/example.com/html`
 * Cambiamos el dueño y grupo de la carpeta con `chown ngimx:nginx /srv/www/test`
 * Colocamos los permisos correctos a la carpeta `chmod -R 755 /srv/www/`
 * Creamos un archivo HTML de prueba, usando `touch /srv/www/test/index.html`.
