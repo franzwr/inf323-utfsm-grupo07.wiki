@@ -230,6 +230,12 @@ Fuente: https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-ser
 Donde la primera instruccion hace que nginx busque server blocks en la carpeta sites-enables, mientras que la segunda aumenta la memoria asignada para manejar los domain names.
  
 * Se copia el default.conf en la carpeta sites-available como test.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf`
+* abrimos el archivo `test.conf` con `nano /etc/nginx/sites-available/test.conf` y reemplzamos la linea `server_name localhost;` por `server_name  grupo07.mosorio.me;` y la linea `root   /usr/share/nginx/html;`  por `root   /srv/www/test/html;` ademas agregamos la linea `try_files $uri $uri/ =404;` al final del cuerpo `location / {}`.
+* Por ultimo `ln -s /etc/nginx/sites-available/test.conf /etc/nginx/sites-enabled/test.conf`
+* Finalmente reiniciamos el servicio `systemctl restart nginx`
+
+
+
 
 # Issue 9: Seguridad Mandatory Access Control
 
