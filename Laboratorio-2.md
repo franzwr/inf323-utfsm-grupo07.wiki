@@ -63,10 +63,11 @@ Ahora creamos nuestro server block para opencart.
 * luego copiamos el `default.conf` en la carpeta `sites-available` como opencart.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf`.
 * Modificamos el archivo opencart.conf, el cual deberia verse similar a esto:
 
+
     server {
         listen       80;
         server_name  grupo07.mosorio.me;
-
+        
         #charset koi8-r;
         #access_log  /var/log/nginx/host.access.log  main;
     
