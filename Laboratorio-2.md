@@ -23,7 +23,9 @@ Usuarios: Los usuarios pueden ser personas, es decir cuentas pertenecientes a es
 
 Grupos: Los grupos son expresiones lógicas que permiten organizar usuarios, para un propósito común. Los usuarios del mismo grupo pueden leer, escribir o ejecutar archivos pertenecientes al grupo.
 
-### PHP-fpm 
+### PHP-fpm
+
+el número de hilos de proceso será usado dinámicamente basado en las siguientes directivas: pm.max_children, pm.start_servers, pm.min_spare_servers, pm.max_spare_servers.
 
 pm.max_children: El número de hilos de procesos a ser creados cuando pm es puesto a static y el máximo número de hilos de proceso a ser creados cuando pm es puesto a dynamic.
 
