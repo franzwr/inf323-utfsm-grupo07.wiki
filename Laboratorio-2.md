@@ -46,11 +46,16 @@ Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ng
 * Ahora necesitamos editar la configuración del archivo www.conf. ejecutamos `nano /etc/php-fpm.d/www.conf` y buscamos la linea que especifica el parametro `listen`,una vez encontrada la cambiamos por o siguiente `listen = /var/run/php-fpm/php-fpm.sock`. Luego buscamos las lineas `listen.owner` y `listen.group` las descomentamos y cambiamos sus valores:
 
     listen.owner = nobody
-    listen.group =nobody
+    listen.group = nobody
 
-Finalmente buscamos `user` y `group` y seteamos sus valores con `nginx`:
+a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
 
     user = nginx
     group = nginx
+
+* Finalmente le damos start y enable al servicio php-fpm
+
+    systemctl start php-fpm
+    systemctl enable php-fpm
 
 
