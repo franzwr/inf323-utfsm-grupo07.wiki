@@ -64,11 +64,14 @@ Ahora creamos nuestro server block para opencart.
 * Modificamos el archivo opencart.conf, el cual deberia verse similar a esto:
 
 
+
+        
+
     server {
         listen       80;
         server_name  grupo07.mosorio.me;
 
-        location / {
+    location / {
             root   /srv/www/opencart;
             index index.php  index.html index.htm;
             try_files $uri $uri/ =404;
