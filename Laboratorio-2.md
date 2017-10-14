@@ -8,3 +8,7 @@ Se solicita instalar PHP desde el repositorio **ius**, para esto agregamos el re
 Luego instalamos PHP 5.6 y PHP-FPM desde ius usando:
     
     yum install php56u php56u-fpm 
+
+A continuación se explicaran algunos conceptos:
+
+### Unix ocket y tcp socket
