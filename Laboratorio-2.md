@@ -58,4 +58,44 @@ a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
     systemctl start php-fpm
     systemctl enable php-fpm
 
+Ahora creamos nuestro server block para opencart. 
+* Primero creamos la carpeta que sera el document root `mkdir /srv/www/opencart`.
+* luego copiamos el `default.conf` en la carpeta `sites-available` como opencart.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf`.
+* Modificamos el archivo opencart.conf, el cual deberia verse similar a esto:
 
+    server {
+        listen       80;
+        server_name  grupo07.mosorio.me;
+
+        #charset koi8-r;
+        #access_log  /var/log/nginx/host.access.log  main;
+    
+        location / {
+            root   /srv/www/opencart;
+            index index.php  index.html index.htm;
+            try_files $uri $uri/ =404;
+        }
+
+        #error_page  404              /404.html;
+
+        # redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+        	root /usr/share/nginx/html;
+        }
+
+        # proxy the PHP scripts to Apache listening on 127.0.0.1:80
+        #location ~ \.php$ {
+        #    proxy_pass   http://127.0.0.1;
+        #}
+
+        # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+        location ~ \.php$ {
+            try_files $uri =404;
+            fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+            fastcgi_index index.php;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include fastcgi_params;
+       }
+    }
