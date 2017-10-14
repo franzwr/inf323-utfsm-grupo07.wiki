@@ -4,3 +4,7 @@ Se solicita instalar PHP desde el repositorio **ius**, para esto agregamos el re
 
      wget https://centos7.iuscommunity.org/ius-release.rpm
      rpm -Uvh ius-release*.rpm
+
+Luego instalamos PHP 5.6 y PHP-FPM desde ius usando:
+    
+    yum install php56u php56u-fpm 
