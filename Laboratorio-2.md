@@ -43,4 +43,13 @@ slowlog: El fichero de registro para peticiones lentas. Valor por defecto: #INST
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-centos-7
 
 * Como primer paso abrimos el archivo de configuración de php-fpm  con `nano /etc/php.ini`. Luego descomentamos la linea `cgi.fix_pathinfo=1` y cambiamos su valor a '0', quedando `cgi.fix_pathinfo=0`.
-*
+* Ahora necesitamos editar la configuración del archivo www.conf. ejecutamos `nano /etc/php-fpm.d/www.conf` y buscamos la linea que especifica el parametro `listen`,una vez encontrada la cambiamos por o siguiente `listen = /var/run/php-fpm/php-fpm.sock`. Luego buscamos las lineas `listen.owner` y `listen.group` las descomentamos y cambiamos sus valores:
+
+    listen.owner = nobody
+    listen.group =nobody
+Finalmente buscamos `user` y `group` y seteamos sus valores con nginx:
+
+   user = nginx
+   group = nginx
+
+
