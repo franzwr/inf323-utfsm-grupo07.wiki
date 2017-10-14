@@ -47,9 +47,10 @@ Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ng
 
     listen.owner = nobody
     listen.group =nobody
-Finalmente buscamos `user` y `group` y seteamos sus valores con nginx:
 
-   user = nginx
-   group = nginx
+Finalmente buscamos `user` y `group` y seteamos sus valores con `nginx`:
+
+    user = nginx
+    group = nginx
 
 
