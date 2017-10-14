@@ -16,3 +16,9 @@ A continuación se explicaran algunos conceptos:
 Un UNIX socket es un mecanismo de comunicación que permite el intercambio de datos entre procesos que se están ejecutando dentro de la misma maquina. Estos sockets saben que se estan ejecutando dentro de la misma maquina, por lo que se omiten algunas comprobaciones y operaciones que se hacen en un socket de internet (ej routing), lo que lo hace mas rapido si para la comunicacion entre procesos en el mismo host.
 
 Un TCP/IP socket es un mecanismo que permite la comunicación entre procesos a través de la red. En ocaciones estos sockes son usados para comunicar procesos presentes en el mismo host.
+
+### Usuarios y grupos
+
+Usuarios: Los usuarios pueden ser personas, es decir cuentas pertenecientes a estas, o bien cuentas pertenecientes a aplicaciones especificas.
+
+Grupos: Los grupos son expresiones lógicas que permiten organizar usuarios, para un propósito común. Los usuarios del mismo grupo pueden leer, escribir o ejecutar archivos pertenecientes al grupo.
