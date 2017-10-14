@@ -35,4 +35,6 @@ pm.min_spare_servers: El número mínimo deseado de procesos libres en el servid
 
 pm.max_spare_servers: El número máximo deseado de procesos libres en el servidor. usado sólo cuando pm es puesto a dynamic.
 
-pm.max_requests: El número de pedidos que cada hilo de proceso debe ejecutar antes de reaparecer. Esto puede ser útil para evitar las fugas de memoria en librerías de terceros. para el procesamiento de solicitudes sin límites especifique '0'. 
+pm.max_requests: El número de pedidos que cada hilo de proceso debe ejecutar antes de reaparecer. Esto puede ser útil para evitar las fugas de memoria en librerías de terceros. para el procesamiento de solicitudes sin límites especifique '0'.
+
+slowlog: El fichero de registro para peticiones lentas. Valor por defecto: #INSTALL_PREFIX#/log/php-fpm.log.slow.
