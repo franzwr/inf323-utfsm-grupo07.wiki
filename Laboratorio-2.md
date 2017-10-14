@@ -1,1 +1,1 @@
-Laboratorio #2
+# Issue 10: Instalación de PHP-FPM
