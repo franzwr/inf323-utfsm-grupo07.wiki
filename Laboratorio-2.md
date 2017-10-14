@@ -7,7 +7,7 @@ Se solicita instalar PHP desde el repositorio **ius**, para esto agregamos el re
 
 Luego instalamos PHP 5.6 y PHP-FPM desde ius usando:
     
-    yum install php56u php56u-fpm 
+    yum install php56u php56u-fpm php56u-mysql
 
 A continuación se explicaran algunos conceptos:
 
@@ -67,10 +67,7 @@ Ahora creamos nuestro server block para opencart.
     server {
         listen       80;
         server_name  grupo07.mosorio.me;
-        
-        #charset koi8-r;
-        #access_log  /var/log/nginx/host.access.log  main;
-    
+
         location / {
             root   /srv/www/opencart;
             index index.php  index.html index.htm;
