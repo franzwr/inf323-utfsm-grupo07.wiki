@@ -82,11 +82,6 @@ Ahora creamos nuestro server block para opencart.
         	root /usr/share/nginx/html;
         }
 
-        # proxy the PHP scripts to Apache listening on 127.0.0.1:80
-        #location ~ \.php$ {
-        #    proxy_pass   http://127.0.0.1;
-        #}
-
         # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
         location ~ \.php$ {
             try_files $uri =404;
