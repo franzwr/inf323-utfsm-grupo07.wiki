@@ -41,5 +41,5 @@ slowlog: El fichero de registro para peticiones lentas. Valor por defecto: #INST
 
 # Issue 11: Configuración de server block de nginx
 
-* Como primer abrimos el archivo de configuración de php-fpm  con `nano /etc/php.ini`. Luego descomentamos la linea `cgi.fix_pathinfo=1` y cambiamos su valor a '0', quedando `cgi.fix_pathinfo=0`.
+* Como primer paso abrimos el archivo de configuración de php-fpm  con `nano /etc/php.ini`. Luego descomentamos la linea `cgi.fix_pathinfo=1` y cambiamos su valor a '0', quedando `cgi.fix_pathinfo=0`.
 *
