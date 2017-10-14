@@ -101,4 +101,5 @@ Ahora creamos nuestro server block para opencart.
        }
     }
 
-* Finalmente se crea un link simbólico para dejar nuestro server block en la carpeta `sites-enable ln -s /etc/nginx/sites-available/opencart.conf /etc/nginx/sites-enable/opencart.conf`.
+* Se crea un link simbólico para dejar nuestro server block en la carpeta `sites-enable ln -s /etc/nginx/sites-available/opencart.conf /etc/nginx/sites-enable/opencart.conf`.
+* Finalmente reiniciamos el nginx `systemctl restart nginx`
