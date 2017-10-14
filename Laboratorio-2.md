@@ -22,3 +22,11 @@ Un TCP/IP socket es un mecanismo que permite la comunicación entre procesos a t
 Usuarios: Los usuarios pueden ser personas, es decir cuentas pertenecientes a estas, o bien cuentas pertenecientes a aplicaciones especificas. Dependiendo del usuario, estos pueden tener distintos permisos, lo que limita las cosas que puede realizar dentro del sistema.
 
 Grupos: Los grupos son expresiones lógicas que permiten organizar usuarios, para un propósito común. Los usuarios del mismo grupo pueden leer, escribir o ejecutar archivos pertenecientes al grupo.
+
+### PHP-fpm y nginx
+
+pm.max_children: El número de hilos de procesos a ser creados cuando pm es puesto a static y el máximo número de hilos de proceso a ser creados cuando pm es puesto a dynamic.
+pm.start_servers: Número de hilos de procesos creados al inicio. Usado solamente cuando pm es puesto a dynamic. Valor por defecto: min_spare_servers + (max_spare_servers - min_spare_servers) / 2.
+pm.min_spare_servers: El número mínimo deseado de procesos libres en el servidor. Usado sólo cuando pm es puesto a dynamic.
+pm.max_spare_servers: El número máximo deseado de procesos libres en el servidor. usado sólo cuando pm es puesto a dynamic.
+pm.max_requests: El número de pedidos que cada hilo de proceso debe ejecutar antes de reaparecer. Esto puede ser útil para evitar las fugas de memoria en librerías de terceros. para el procesamiento de solicitudes sin límites especifique '0'. 
