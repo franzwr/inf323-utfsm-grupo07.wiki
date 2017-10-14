@@ -60,7 +60,7 @@ a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
 
 Ahora creamos nuestro server block para opencart. 
 * Primero creamos la carpeta que sera el document root `mkdir /srv/www/opencart`.
-* luego copiamos el `default.conf` en la carpeta `sites-available` como opencart.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/test.conf`.
+* luego copiamos el `default.conf` en la carpeta `sites-available` como opencart.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/opencart.conf`.
 * Modificamos el archivo opencart.conf, el cual deberia verse similar a esto:
 
 
@@ -100,3 +100,5 @@ Ahora creamos nuestro server block para opencart.
             include fastcgi_params;
        }
     }
+
+* Finalmente se crea un link simbólico para dejar nuestro server block en la carpeta `sites-enable ln -s /etc/nginx/sites-available/opencart.conf /etc/nginx/sites-enable/opencart.conf`.
