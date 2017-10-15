@@ -99,3 +99,5 @@ Ahora creamos nuestro server block para opencart.
 
 * Se instala el repositorio de percona
 `yum install http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm`
+* Se instala percona server
+`yum install Percona-Server-server-57`
