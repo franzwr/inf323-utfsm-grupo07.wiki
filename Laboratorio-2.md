@@ -118,5 +118,5 @@ Ahora creamos nuestro server block para opencart.
 * se renombra la carpeta copiada -> `cd /srv/www/upload`  luego con  `mv upload opencart`
 * Se cambian los permisos `chmod 750 -R /srv/www/opencart`
 * Se continua con el proceso de instalación en el navegador
-* Falta instalar el complemento para php "CD"
+* Falta instalar el complemento para php-gd -> `yum install php56u-gd`
 * 
