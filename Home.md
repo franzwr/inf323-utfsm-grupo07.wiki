@@ -4,7 +4,7 @@ Welcome to the inf323-utfsm-grupo07 wiki!
 
 clave root: 13septiembre20171145
 
-Base de datos : OpenCart
+Base de datos : opencart
 
 usuario : admin
 
