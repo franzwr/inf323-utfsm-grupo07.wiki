@@ -102,4 +102,4 @@ Ahora creamos nuestro server block para opencart.
 * Se instala percona server
 `yum install Percona-Server-server-57`
 * Se inicia mysql `systemctl start mysqld`
-* Habilitamos mysql `systemctl enable mysql`
+* Habilitamos mysql `systemctl enable mysqld`
