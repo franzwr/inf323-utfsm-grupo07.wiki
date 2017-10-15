@@ -94,3 +94,8 @@ Ahora creamos nuestro server block para opencart.
 
 * Se crea un link simbólico para dejar nuestro server block en la carpeta `sites-enable ln -s /etc/nginx/sites-available/opencart.conf /etc/nginx/sites-enable/opencart.conf`.
 * Finalmente reiniciamos el nginx `systemctl restart nginx`
+
+# Issue 12: Instalación de Percona Server
+
+* Se installa el repositorio de percona
+`yum install http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm`
