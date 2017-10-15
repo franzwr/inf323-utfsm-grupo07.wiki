@@ -45,8 +45,8 @@ Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ng
 * Como primer paso abrimos el archivo de configuración de php-fpm  con `nano /etc/php.ini`. Luego descomentamos la linea `cgi.fix_pathinfo=1` y cambiamos su valor a '0', quedando `cgi.fix_pathinfo=0`.
 * Ahora necesitamos editar la configuración del archivo www.conf. ejecutamos `nano /etc/php-fpm.d/www.conf` y buscamos la linea que especifica el parametro `listen`,una vez encontrada la cambiamos por o siguiente `listen = /var/run/php-fpm/php-fpm.sock`. Luego buscamos las lineas `listen.owner` y `listen.group` las descomentamos y cambiamos sus valores:
 
-    listen.owner = nobody
-    listen.group = nobody
+    listen.owner = nginx
+    listen.group = nginx
 
 a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
 
@@ -66,10 +66,10 @@ Ahora creamos nuestro server block para opencart.
     server {
         listen       80;
         server_name  grupo07.mosorio.me;
+        root   /srv/www/opencart;
+        index index.php  index.html index.htm;
 
     location / {
-            root   /srv/www/opencart;
-            index index.php  index.html index.htm;
             try_files $uri $uri/ =404;
         }
 
@@ -103,3 +103,20 @@ Ahora creamos nuestro server block para opencart.
 `yum install Percona-Server-server-57`
 * Se inicia mysql `systemctl start mysqld`
 * Habilitamos mysql `systemctl enable mysqld`
+
+# Issue 13: Instalación de opencart
+
+* Se instala git
+* Se crea una carpeta donde se clonara el repositorio de opencart 
+
+    mkdir repo
+    cd repo
+    git init 
+    git clone https://github.com/opencart/opencart.git
+
+* se copia la carpeta "upload" en `/srv/www/` con `cp /opencart/upload /srv/www/`
+* se renombra la carpeta copiada -> `cd /srv/www/upload`  luego con  `mv upload opencart`
+* Se cambian los permisos `chmod 750 -R /srv/www/opencart`
+* Se continua con el proceso de instalación en el navegador
+* Falta instalar el complemento para php "CD"
+* 
