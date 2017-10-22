@@ -40,6 +40,7 @@ pm.max_requests: El número de pedidos que cada hilo de proceso debe ejecutar an
 slowlog: El fichero de registro para peticiones lentas. Valor por defecto: #INSTALL_PREFIX#/log/php-fpm.log.slow.
 
 # Issue 11: Configuración de server block de nginx
+
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-centos-7
 
 * Como primer paso abrimos el archivo de configuración de php-fpm  con `nano /etc/php.ini`. Luego descomentamos la linea `cgi.fix_pathinfo=1` y cambiamos su valor a '0', quedando `cgi.fix_pathinfo=0`.
@@ -61,7 +62,7 @@ a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
 Ahora creamos nuestro server block para opencart. 
 * Primero creamos la carpeta que sera el document root `mkdir /srv/www/opencart`.
 * luego copiamos el `default.conf` en la carpeta `sites-available` como opencart.conf `cp /etc/nginx/conf.d/default.conf /etc/nginx/sites-available/opencart.conf`.
-* Modificamos el archivo opencart.conf, el cual deberia verse similar a esto:
+* Modificamos el archivo opencart.conf quedando similar a esto:
 
       server {
         listen       80;
@@ -88,7 +89,10 @@ Ahora creamos nuestro server block para opencart.
         }
       }
 
-* Se crea un link simbólico para dejar nuestro server block en la carpeta `sites-enable ln -s /etc/nginx/sites-available/opencart.conf /etc/nginx/sites-enable/opencart.conf`.
+* Se crea un link simbólico para dejar nuestro server block en la carpeta sites-enable 
+
+      ln -s /etc/nginx/sites-available/opencart.conf /etc/nginx/sites-enable/opencart.conf.
+
 * Finalmente reiniciamos el nginx `systemctl restart nginx`
 
 # Issue 12: Instalación de Percona Server
