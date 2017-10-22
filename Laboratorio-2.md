@@ -127,6 +127,7 @@ Ahora creamos nuestro server block para opencart.
 
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-configuration
 Fuente: http://nginx.org/en/docs/ngx_core_module.html
+Fuente: https://www.nginx.com/blog/tuning-nginx/
 
 Debemos setear los valores correctos para:
 
@@ -136,9 +137,9 @@ Debemos setear los valores correctos para:
 * listen;
 * Crear error y access log por separado
 
-worker_processes: Nginx recomienda en su documentación oficial que se tenga 1 worker_processes por CPU. Para lograr esto dejaremos el valor de la directiva en automático. Para esto abrimos el archivo de configuración de nginx -> `nano /etc/nginx/nginx.conf` y cambiamos el valor de la directiva a automatico -> `worker_processes  auto;`.
+**worker_processes:** Nginx recomienda en su documentación oficial que se tenga 1 worker_processes por CPU. Para lograr esto dejaremos el valor de la directiva en automático. Para esto abrimos el archivo de configuración de nginx -> `nano /etc/nginx/nginx.conf` y cambiamos el valor de la directiva a automatico -> `worker_processes  auto;`.
 
-worker_connections: La cantidad máxima de conexiones que cada worker_processes puede manejar simultáneamente depende del tamaño del servidor y de la naturaleza del tráfico. Para nuestro caso el valor por defecto es de 1024. Para verificar si este valor es correcto  ejecutamos el siguiente comando:
+**worker_connections:** La cantidad máxima de conexiones que cada worker_processes puede manejar simultáneamente depende del tamaño del servidor y de la naturaleza del tráfico. Para nuestro caso el valor por defecto es de 1024. Para verificar si este valor es correcto  ejecutamos el siguiente comando:
 
     [root@grupo07-m1 nginx]# ulimit -n
     1024
