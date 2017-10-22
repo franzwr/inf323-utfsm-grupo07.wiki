@@ -121,12 +121,11 @@ Ahora creamos nuestro server block para opencart.
 * Falta instalar el complemento para php-gd -> `yum install php56u-gd`
 * Se cambia contexto de SElinux para las carpetas logs/, image/ y cache/ con chcon -t  httpd_sys_rw_content_t nombre_carpeta/ -R
 
-
-
 # Issue 16: Reparando la configuración anterior
 
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-configuration
 Fuente: http://nginx.org/en/docs/ngx_core_module.html
+
 Fuente: https://www.nginx.com/blog/tuning-nginx/
 
 Debemos setear los valores correctos para:
@@ -139,12 +138,21 @@ Debemos setear los valores correctos para:
 
 **worker_processes:** Nginx recomienda en su documentación oficial que se tenga 1 worker_processes por CPU. Para lograr esto dejaremos el valor de la directiva en automático. Para esto abrimos el archivo de configuración de nginx -> `nano /etc/nginx/nginx.conf` y cambiamos el valor de la directiva a automatico -> `worker_processes  auto;`.
 
-**worker_connections:** La cantidad máxima de conexiones que cada worker_processes puede manejar simultáneamente depende del tamaño del servidor y de la naturaleza del tráfico. Para nuestro caso el valor por defecto es de 1024. Para verificar si este valor es correcto  ejecutamos el siguiente comando:
+**worker_connections:** La cantidad máxima de conexiones que cada worker_processes puede manejar simultáneamente depende del tamaño del servidor y de la naturaleza del tráfico. Para nuestro caso el valor por defecto es de 1024. Para verificar si este valor es correcto ejecutamos el siguiente comando:
 
     [root@grupo07-m1 nginx]# ulimit -n
     1024
 
 Como podemos ver el valor que trae por defecto es el correcto.
 
+**server_tokens:** Lo que hace esta directiva es mostrar la versión de nginx que nuestra maquina. Por motivos de seguridad es preferible ocultar esta información ya que se puede estar usando una versión antigua que contenga vulnerabilidades. Para solucionar el problema abrimos el archivo de configuración de nginx -> `nano /etc/nginx/nginx.conf` y al final del bloque `http{}` agregamos la linea `server_tokens off;`
 
+**listen:** Establece la dirección y el puerto para IP, o la ruta para un socket de dominio UNIX en el que el servidor aceptará solicitudes. Se pueden especificar tanto la dirección como el puerto, o solo la dirección o solo el puerto. Para nuestro caso el listen de nuestro server block se vera de la siguiente forma:
+
+`listen 443 ssl http2;`
+
+**error.log y access.log:** Para incluir las rutas indicadas en nuestro server block añadimos las siguientes lineas dentro del bloque `server{}`
+
+    access_log /var/log/nginx/grupo07.mosorio.me.access.log;
+    error_log /var/log/nginx/grupo07.mosorio.me.error.log;
 
