@@ -313,9 +313,8 @@ Fuente: https://www.nginx.com/blog/creating-nginx-rewrite-rules/
     server {
         listen	 80;
         server_name  grupo07.mosorio.me;
-    
-       #Redirect all HTTP requests to HTTPS with a 301 Moved Permanently response.
-       return 301 https://$host$request_uri;
+        #Redirect all HTTP requests to HTTPS with a 301 Moved Permanently response.
+        return 301 https://$host$request_uri;
     }
     
     server {
