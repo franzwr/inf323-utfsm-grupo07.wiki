@@ -247,6 +247,7 @@ Para esta nueva maquina se realizan las tareas de configuración de manera manua
 * Configuración de OpenSSH server
 * Seguridad Mandatory Access Control
 * Instalación de Percona Server
+
 Todos estos procedimientos se encuentran documentados en la wiki del [Laboratorio 1](https://github.com/franzwr/inf323-utfsm-grupo07/wiki/Laboratorio-1), y la instalación y configuración de percona se encuentra en esta wiki.
 
 Por las siguientes issues se realizan de manera automatizada usando Ansible:
