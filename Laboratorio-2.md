@@ -135,7 +135,9 @@ A continuación se siguen los siguientes pasos:
 * Falta instalar el complemento para php-gd -> `yum install php56u-gd`
 * Se cambia los contextos con `/sbin/restorecon -R -v /srv/www/opencart`
 * Se cambia contexto de SElinux para las carpetas `/srv/www/opencart/system/storage/logs/`, 
- `/srv/www/opencart/image/` y `/srv/www/opencart/system/storage/cache/` con chcon -t  httpd_sys_rw_content_t <carpeta> -R para que se pueda escribir sobre los archivos de estas.
+ `/srv/www/opencart/image/` y `/srv/www/opencart/system/storage/cache/` con:
+
+      chcon -t  httpd_sys_rw_content_t <carpeta> -R 
 
 # Issue 14: Automatización
 # Issue 15: Nueva máquina
