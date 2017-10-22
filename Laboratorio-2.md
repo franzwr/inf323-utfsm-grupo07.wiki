@@ -25,7 +25,7 @@ Grupos: Los grupos son expresiones lógicas que permiten organizar usuarios, par
 
 ### PHP-fpm
 
-el número de hilos de proceso será usado dinámicamente basado en las siguientes directivas: pm.max_children, pm.start_servers, pm.min_spare_servers, pm.max_spare_servers.
+Según la documentación oficial de php-fpm, las siguientes directivas tienen relación directa con el número de hilos de proceso cuando es usado dinámicamente. A continuación se presenta la definición de cada una de ellas:
 
 pm.max_children: El número de hilos de procesos a ser creados cuando pm es puesto a static y el máximo número de hilos de proceso a ser creados cuando pm es puesto a dynamic.
 
@@ -36,6 +36,8 @@ pm.min_spare_servers: El número mínimo deseado de procesos libres en el servid
 pm.max_spare_servers: El número máximo deseado de procesos libres en el servidor. usado sólo cuando pm es puesto a dynamic.
 
 pm.max_requests: El número de pedidos que cada hilo de proceso debe ejecutar antes de reaparecer. Esto puede ser útil para evitar las fugas de memoria en librerías de terceros. para el procesamiento de solicitudes sin límites especifique '0'.
+
+Para poder definir valores para estas directivas es necesario tener en la memoria ram del servidor y cuanta usa cada proceso.
 
 slowlog: El fichero de registro para peticiones lentas. Valor por defecto: #INSTALL_PREFIX#/log/php-fpm.log.slow.
 
