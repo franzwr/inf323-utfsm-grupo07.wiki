@@ -240,6 +240,21 @@ Nuestro playbook se ve de la siguiente forma:
   
 
 # Issue 15: Nueva máquina
+
+Para esta nueva maquina se realizan las tareas de configuración de manera manual para los siguientes issues:
+* Hora y ntp
+* Configuración de repositorios
+* Configuración de OpenSSH server
+* Seguridad Mandatory Access Control
+* Instalación de Percona Server
+Todos estos procedimientos se encuentran documentados en la wiki del [Laboratorio 1](https://github.com/franzwr/inf323-utfsm-grupo07/wiki/Laboratorio-1), y la instalación y configuración de percona se encuentra en esta wiki.
+
+Por las siguientes issues se realizan de manera automatizada usando Ansible:
+* Instalación de nginx: incluye la instalación del repositorio.
+* Instalación de PHP-FPM: incluye la instalación del repositorio.
+* Configuración de serverblock
+* TLS: incluye subir los certificados a la máquina.
+
 # Issue 16: Reparando la configuración anterior
 
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-configuration
