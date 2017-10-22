@@ -295,7 +295,11 @@ Como podemos ver el valor que trae por defecto es el correcto.
 
 ## Conceptos
 
+
 ### Uso de Diffie-Hellman
+
+
+
 ### ssl_stapling
 Activa o desactiva el engrapado de respuestas OCSP por parte del servidor.
 ### ssl_protocols
@@ -303,7 +307,9 @@ Activa protocolos específicos. En nuestro caso esta directiva se usa para activ
 
 ### Beneficios de HTTP 2
 
-La versión 2 de HTTP, es compatible con el funcionamiento de las versiones 1.1 y 1.0, manteniendo los mismos códigos de estado (1XX, 2XX, 3XX, 4XX, 5XX), métodos (GET, POST, PUT, HEAD, etc) y la estructura de la cadena de llamada. Las principales diferencias son las siguientes:
+La versión 2 de HTTP, es compatible con el funcionamiento de las versiones 1.1 y 1.0, manteniendo los mismos códigos de estado (1XX, 2XX, 3XX, 4XX, 5XX), métodos (GET, POST, PUT, HEAD, etc) y la estructura de la cadena de llamada. 
+
+Las principales diferencias son las siguientes:
 
 * Cabeceras en formato binario en lugar de formato texto.
 * Cabeceras comprimidas, por lo que junto al comprimir el formato binario se reduce la cantidad de información que se transmite en cada petición.
