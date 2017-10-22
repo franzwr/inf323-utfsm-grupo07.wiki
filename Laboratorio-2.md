@@ -300,4 +300,14 @@ Como podemos ver el valor que trae por defecto es el correcto.
 Activa o desactiva el engrapado de respuestas OCSP por parte del servidor.
 ### ssl_protocols
 Activa protocolos específicos. En nuestro caso esta directiva se usa para activar el uso de TLS 1.2.  
+
 ### Beneficios de HTTP 2
+
+La versión 2 de HTTP, es compatible con el funcionamiento de las versiones 1.1 y 1.0, manteniendo los mismos códigos de estado (1XX, 2XX, 3XX, 4XX, 5XX), métodos (GET, POST, PUT, HEAD, etc) y la estructura de la cadena de llamada. Las principales diferencias son las siguientes:
+
+* Cabeceras en formato binario en lugar de formato texto.
+* Cabeceras comprimidas, por lo que junto al comprimir el formato binario se reduce la cantidad de información que se transmite en cada petición.
+* Tecnología server push: Permite cargar los archivos (CSS, JS, imágenes, etc) desde el servidor al cliente sin que éste lo pida. Con HTTP 1.X cuando se solicitaba una página,los archivos se iban descargndo en orden, es decir primero se descargaba el HTML, después todos los archivos CSS, JS e imágenes enlazados por éste. Estos archivos a su vez podían hacer referencia a otros y como consecuencia se descargaban en último lugar. Con la tecnología server push de HTTP 2, es posible enviar todos los archivos necesarios para que se cargue la página desde el principio, sin tener que esperar a que el navegador interprete el HTML.
+* Multiplexación: HTTP 1.x tiene un problema llamado "Head-of-line blocking", donde sólo una solicitud es usada por una conexión, llevando esto a cuellos de botella. La Multiplexación soluciona este problema al permitir que varias peticiones puedan resolverse a la vez. Esto permite que el cliente solamente necesite utilizar una conexión para cargar una página.
+
+Por todo lo anterior HTTP 2 permite la carga más rápida para todos los recursos de la página.
