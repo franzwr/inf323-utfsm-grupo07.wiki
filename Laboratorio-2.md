@@ -56,8 +56,8 @@ a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
 
 * Finalmente le damos start y enable al servicio php-fpm
 
-    systemctl start php-fpm
-    systemctl enable php-fpm
+      systemctl start php-fpm
+      systemctl enable php-fpm
 
 Ahora creamos nuestro server block para opencart. 
 * Primero creamos la carpeta que sera el document root `mkdir /srv/www/opencart`.
