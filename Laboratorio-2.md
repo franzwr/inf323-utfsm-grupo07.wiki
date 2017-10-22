@@ -117,21 +117,28 @@ Ahora creamos nuestro server block para opencart.
 
 # Issue 13: Instalación de opencart
 
-* Se instala git
-* Se crea una carpeta donde se clonara el repositorio de opencart 
+Para obtener opencart clonaremos el repositorio oficial, para lo que debemos:
+* instalar git: `yum install git` 
+* Crear una carpeta donde se clonara el repositorio de opencart y hacer git clone
+      
+      mkdir repo
+      cd repo
+      git init 
+      git clone https://github.com/opencart/opencart.git
 
-    mkdir repo
-    cd repo
-    git init 
-    git clone https://github.com/opencart/opencart.git
-
-* se copia la carpeta "upload" en `/srv/www/` con `cp /opencart/upload /srv/www/`
-* se renombra la carpeta copiada -> `cd /srv/www/upload`  luego con  `mv upload opencart`
-* Se cambian los permisos `chmod 750 -R /srv/www/opencart`
-* Se continua con el proceso de instalación en el navegador
+A continuación se siguen los siguientes pasos:
+ 
+* se copia la carpeta "upload" en `/srv/www/` -> `cp /opencart/upload /srv/www/`
+* se renombra la carpeta copiada -> `cd /srv/www/upload`  luego `mv upload opencart`
+* Se cambian los permisos `chmod 750 -R /srv/www/opencart`.
+* Se continua con el proceso de instalación en el navegador.
 * Falta instalar el complemento para php-gd -> `yum install php56u-gd`
-* Se cambia contexto de SElinux para las carpetas logs/, image/ y cache/ con chcon -t  httpd_sys_rw_content_t nombre_carpeta/ -R
+* Se cambia los contextos con `/sbin/restorecon -R -v /srv/www/opencart`
+* Se cambia contexto de SElinux para las carpetas `/srv/www/opencart/system/storage/logs/`, 
+ `/srv/www/opencart/image/` y `/srv/www/opencart/system/storage/cache/` con chcon -t  httpd_sys_rw_content_t <carpeta> -R para que se pueda escribir sobre los archivos de estas.
 
+# Issue 14: Automatización
+# Issue 15: Nueva máquina
 # Issue 16: Reparando la configuración anterior
 
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-configuration
@@ -167,3 +174,4 @@ Como podemos ver el valor que trae por defecto es el correcto.
     access_log /var/log/nginx/grupo07.mosorio.me.access.log;
     error_log /var/log/nginx/grupo07.mosorio.me.error.log;
 
+# Issue 17: TLS
