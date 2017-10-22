@@ -120,3 +120,9 @@ Ahora creamos nuestro server block para opencart.
 * Se continua con el proceso de instalación en el navegador
 * Falta instalar el complemento para php-gd -> `yum install php56u-gd`
 * Se cambia contexto de SElinux para las carpetas logs/, image/ y cache/ con chcon -t  httpd_sys_rw_content_t nombre_carpeta/ -R
+
+
+
+# Issue 16: Reparando la configuración anterior
+
+Fuente: https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-configuration
