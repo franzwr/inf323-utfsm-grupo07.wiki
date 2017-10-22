@@ -45,8 +45,8 @@ Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-linux-ng
 * Como primer paso abrimos el archivo de configuración de php-fpm  con `nano /etc/php.ini`. Luego descomentamos la linea `cgi.fix_pathinfo=1` y cambiamos su valor a '0', quedando `cgi.fix_pathinfo=0`.
 * Ahora necesitamos editar la configuración del archivo www.conf. ejecutamos `nano /etc/php-fpm.d/www.conf` y buscamos la linea que especifica el parametro `listen`,una vez encontrada la cambiamos por o siguiente `listen = /var/run/php-fpm/php-fpm.sock`. Luego buscamos las lineas `listen.owner` y `listen.group` las descomentamos y cambiamos sus valores:
 
-   listen.owner = nginx
-   listen.group = nginx
+      listen.owner = nginx
+      listen.group = nginx
 
 a continuación buscamos `user` y `group` y seteamos sus valores con `nginx`:
 
@@ -103,17 +103,17 @@ Ahora creamos nuestro server block para opencart.
 `yum install Percona-Server-server-57`
 * Se inicia mysql `systemctl start mysqld`
 * Habilitamos mysql `systemctl enable mysqld`
-* Se crea una nueva base de datos para que pueda ser usada por opencart:
+* Se crea una nueva base de datos y usuario para que pueda ser usada por opencart:
 
-    #mysql
-    mysql> CREATE DATABASE opencart;
-    Query OK, 1 row affected (0.00 sec)
-    mysql> CREATE USER 'admin'@'localhost' IDENTIFIED BY 'mi_password';
-    Query OK, 0 rows affected (0.00 sec)
-    mysql> GRANT ALL PRIVILEGES ON opencart.* TO 'admin'@'localhost';
-    Query OK, 0 rows affected (0.00 sec)
-    mysql> exit
-    Bye
+      #mysql
+      mysql> CREATE DATABASE opencart;
+      Query OK, 1 row affected (0.00 sec)
+      mysql> CREATE USER 'admin'@'localhost' IDENTIFIED BY 'mi_password';
+      Query OK, 0 rows affected (0.00 sec)
+      mysql> GRANT ALL PRIVILEGES ON opencart.* TO 'admin'@'localhost';
+      Query OK, 0 rows affected (0.00 sec)
+      mysql> exit
+      Bye
 
 # Issue 13: Instalación de opencart
 
