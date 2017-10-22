@@ -292,3 +292,12 @@ Como podemos ver el valor que trae por defecto es el correcto.
     error_log /var/log/nginx/grupo07.mosorio.me.error.log;
 
 # Issue 17: TLS
+
+## Conceptos
+
+### Uso de Diffie-Hellman
+### ssl_stapling
+Activa o desactiva el engrapado de respuestas OCSP por parte del servidor.
+### ssl_protocols
+Activa protocolos específicos. En nuestro caso esta directiva se usa para activar el uso de TLS 1.2.  
+### Beneficios de HTTP 2
