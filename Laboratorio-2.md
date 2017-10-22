@@ -140,6 +140,28 @@ A continuación se siguen los siguientes pasos:
       chcon -t  httpd_sys_rw_content_t <carpeta> -R 
 
 # Issue 14: Automatización
+
+Fuente: https://www.ansible.com/quick-start-video
+Fuente: https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-ansible-on-centos-7
+Fuente: https://www.digitalocean.com/community/tutorials/configuration-management-101-writing-ansible-playbooks
+
+Para realizar las tareas de automatización usaremos Ansible.
+
+* Como primer paso debemos instalar ansible -> `yum install ansible`
+* Editamos el archivo hosts -> `nano /etc/ansible/hosts` y agregamos la siguiente linea
+
+      [test]
+      grupo07-m2 ansible_host=10.10.15.201 server_id=1 ansible_ssh_private_key_file=/root/.ssh/id_rsa
+
+* luego creamos nuestro archivo `playbook.yml`, donde daremos las instrucciones para que se realicen de manera automática en la maquina 2 las siguientes instrucciones:
+ * Instalación de nginx: incluye la instalación del repositorio.
+ * Instalación de PHP-FPM: incluye la instalación del repositorio.
+ * Configuración de serverblock
+ * TLS: incluye subir los certificados a la máquina.
+
+Nuestro playbook se ve de la siguiente forma:
+  
+
 # Issue 15: Nueva máquina
 # Issue 16: Reparando la configuración anterior
 
