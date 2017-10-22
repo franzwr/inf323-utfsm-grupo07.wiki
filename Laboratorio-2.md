@@ -295,8 +295,86 @@ Como podemos ver el valor que trae por defecto es el correcto.
 
 # Issue 17: TLS
 
-## Conceptos
+Fuente: https://www.nginx.com/blog/http2-module-nginx/
+Fuente: https://wiki.mozilla.org/Security/Server_Side_TLS
+Fuente: https://mozilla.github.io/server-side-tls/ssl-config-generator/
+Fuente: https://www.nginx.com/blog/creating-nginx-rewrite-rules/
 
+* Como primer paso creamos los certificados `grupo07.mosorio.me.crt` y `private.key` mediante:
+
+    touch /etc/pki/tls/certs/grupo07.mosorio.me.crt
+    touch /etc/pki/tls/private/private.key
+
+* Editamos `grupo07.mosorio.me.crt` colocando el contenido de `fullchain.pem`
+* Editamos  `private.key` colocando el contenido de `privkey.pem`  
+
+* A continuación se configurara nuestro server block. Como primer paso usaremos Mozilla SSL Configuration  Generator y copiaremos parte de la configuración en nuestro server block. Nuestro server block se vera similar a esto:
+
+    server {
+        listen	 80;
+        server_name  grupo07.mosorio.me;
+    
+       #Redirect all HTTP requests to HTTPS with a 301 Moved Permanently response.
+       return 301 https://$host$request_uri;
+    }
+    
+    server {
+        
+        listen 443 ssl http2;
+        root   /srv/www/opencart;
+        index index.php index.html index.htm;
+    
+        access_log /var/log/nginx/grupo07.mosorio.me.access.log;
+        error_log /var/log/nginx/grupo07.mosorio.me.error.log;	
+    
+        #certs sent to the client in SERVER HELLO are concatenated in ssl_certificate
+        ssl_certificate /etc/pki/tls/certs/grupo07.mosorio.me.crt;
+        ssl_certificate_key /etc/pki/tls/private/private.key;
+        ssl_session_timeout 1d;
+        ssl_session_cache shared:SSL:50m;
+        ssl_session_tickets off;
+
+        # modern configuration. tweak to your needs.
+        ssl_protocols TLSv1.2;
+        ssl_ciphers 'ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256';
+        ssl_prefer_server_ciphers on;
+
+        # HSTS (ngx_http_headers_module is required) (15768000 seconds = 6 months)
+        add_header Strict-Transport-Security max-age=15768000;
+
+        # OCSP Stapling ---
+        # fetch OCSP records from URL in ssl_certificate and cache them
+        ssl_stapling on;
+        ssl_stapling_verify on;
+    
+        ## verify chain of trust of OCSP response using Root CA and Intermediate certs
+        #ssl_trusted_certificate /etc/pki/tls/certs/chain.crt;
+
+        resolver 8.8.8.8 8.8.4.4;
+
+        location / {
+            try_files $uri $uri/ =404;
+        }
+
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root /usr/share/nginx/html;
+        }
+
+        location ~ \.php$ {
+            try_files $uri =404;
+            fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+            fastcgi_index index.php;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include fastcgi_params;
+       }
+    }
+
+
+
+ 
+
+## Conceptos
 
 ### Uso de Diffie-Hellman
 
