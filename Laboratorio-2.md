@@ -32,8 +32,9 @@ El motivo por el que se usa este método es por que al usar 'firewall-cmd' por a
 
 También se agregan a la zona publica los servicio 'http'y 'https'
 
-     firewall-cmd --permanent  --add-service=http 
-     firewall-cmd --permanent  --add-service=https
+     firewall-cmd --permanent --zone=work --add-service=http 
+     firewall-cmd --permanent --zone=work --add-service=https
+     firewall-cmd --reload
 
 # Issue 10: Instalación de PHP-FPM
 
