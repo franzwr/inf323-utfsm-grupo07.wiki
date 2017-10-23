@@ -3,7 +3,7 @@
 Se solicita usar dos zonas (publica y privada) para las distintas interfaces.
 Tenemos que para la interfaz `eth1` se utilizara la zona `public`, mientras que para la interfaz `eth0` se usara la zona `work`. 
 
-Tenemos que por defecto ambas interfaces se encuentran en la zona `public`, por lo que hay que mover la interfaz `eth0` a la zona 'work', para esto editaremos directamente el archivo de la interfaz->`nano /etc/sysconfig/network-scripts/ifcfg-eth0-1` y al final del archivo colocaremos la linea `ZONE=work`. El archivo se vera asi:
+Tenemos que por defecto ambas interfaces se encuentran en la zona `public`, por lo que hay que mover la interfaz `eth0` a la zona `work`, para esto editaremos directamente el archivo de la interfaz->`nano /etc/sysconfig/network-scripts/ifcfg-eth0-1` y al final del archivo colocaremos la linea `ZONE=work`. El archivo se vera asi:
 
      TYPE=Ethernet
      BOOTPROTO=none
@@ -30,7 +30,7 @@ luego se reinicia el firewall y network
 
 El motivo por el que se usa este método es por que al usar 'firewall-cmd' por algún extraño motivo que desconocemos los cambios no se guardan de forma permanente incluso usando '--permanent'.
 
-También se agregan a la zona publica los servicio 'http'y 'https'
+También se agregan a la zona publica los servicio `http` y `https`
 
      firewall-cmd --permanent --zone=work --add-service=http 
      firewall-cmd --permanent --zone=work --add-service=https
