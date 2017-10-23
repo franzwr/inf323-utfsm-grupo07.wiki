@@ -1,5 +1,8 @@
 # Issue 7: Seguridad 
 
+Fuente: Documento del curso sobre firewall
+Fuente: https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-7
+
 Se solicita usar dos zonas (publica y privada) para las distintas interfaces.
 Tenemos que para la interfaz `eth1` se utilizara la zona `public`, mientras que para la interfaz `eth0` se usara la zona `work`. 
 
