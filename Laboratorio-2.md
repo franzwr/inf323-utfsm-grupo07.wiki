@@ -28,7 +28,7 @@ luego se reinicia el firewall y network
      systemctl restart network
      systemctl restart firewalld
 
-El motivo por el que se usa este método es por que al usar 'firewall-cmd' por algún extraño motivo que desconocemos los cambios no se guardan de forma permanente incluso usando '--permanent'.
+El motivo por el que se usa este método es por que al usar `firewall-cmd` por algún extraño motivo que desconocemos los cambios no se guardan de forma permanente incluso usando `--permanent`.
 
 También se agregan a la zona publica los servicio `http` y `https`
 
