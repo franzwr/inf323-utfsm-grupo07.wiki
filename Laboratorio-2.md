@@ -300,6 +300,11 @@ Por las siguientes issues se realizan de manera automatizada usando Ansible:
 * Configuración de serverblock
 * TLS: incluye subir los certificados a la máquina.
 
+Permitimos la comunicación por el puerto solicitado:
+
+    firewall-cmd --permanent --zone=work --add-port=3306/tcp
+    firewall-cmd --reload
+
 # Issue 16: Reparando la configuración anterior
 
 Fuente: https://www.digitalocean.com/community/tutorials/how-to-optimize-nginx-configuration
