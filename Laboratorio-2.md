@@ -317,7 +317,7 @@ Fuente: https://www.nginx.com/blog/creating-nginx-rewrite-rules/
         return 301 https://$host$request_uri;
       }
     
-    server {
+      server {
         
         listen 443 ssl http2;
         root   /srv/www/opencart;
