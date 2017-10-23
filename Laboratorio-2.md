@@ -310,12 +310,12 @@ Fuente: https://www.nginx.com/blog/creating-nginx-rewrite-rules/
 
 * A continuación se configurara nuestro server block. Como primer paso usaremos Mozilla SSL Configuration  Generator y copiaremos parte de la configuración en nuestro server block. Nuestro server block se vera similar a esto:
 
-    server {
+      server {
         listen	 80;
         server_name  grupo07.mosorio.me;
         #Redirect all HTTP requests to HTTPS with a 301 Moved Permanently response.
         return 301 https://$host$request_uri;
-    }
+      }
     
     server {
         
@@ -367,9 +367,7 @@ Fuente: https://www.nginx.com/blog/creating-nginx-rewrite-rules/
             fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
             include fastcgi_params;
        }
-    }
-
-
+      }
 
  
 
