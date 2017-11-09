@@ -8,3 +8,4 @@
 * Se instala XtraBackup de percona
 
      yum install percona-xtrabackup
+* innobackupex --user=root --password=passwd /path/to/backupdir
