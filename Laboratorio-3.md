@@ -22,3 +22,6 @@
 +----------------------------------------------------------------+
 1 row in set (0.00 sec)
 
+* CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='slave_master', MASTER_PASSWORD='grupo07opencart',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
+
+* START SLAVE;
