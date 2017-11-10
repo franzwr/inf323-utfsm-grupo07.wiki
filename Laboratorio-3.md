@@ -11,3 +11,14 @@
 * innobackupex --user=root --password=passwd /path/to/backupdir
 * innobackupex --user=root --password=passwd --apply-log /root/backup/2017-11-10_13-01-14/
 * scp -r /root/backup/2017-11-10_13-01-14/ root@10.10.15.201:/var/lib/mysql
+* GRANT REPLICATION SLAVE ON *.*  TO 'slave_admin'@'10.10.15.201' IDENTIFIED BY 'pass';
+* [en m2]  mysql --host=10.10.15.248 --user=slave_admin --password=pass
+* [en m2] mysql> SHOW GRANTS;
+
++----------------------------------------------------------------+
+| Grants for slave_admin@10.10.15.201                            |
++----------------------------------------------------------------+
+| GRANT REPLICATION SLAVE ON *.* TO 'slave_admin'@'10.10.15.201' |
++----------------------------------------------------------------+
+1 row in set (0.00 sec)
+
