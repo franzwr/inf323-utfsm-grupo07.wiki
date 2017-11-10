@@ -9,3 +9,5 @@
 
      yum install percona-xtrabackup
 * innobackupex --user=root --password=passwd /path/to/backupdir
+* innobackupex --user=root --password=passwd --apply-log /root/backup/2017-11-10_13-01-14/
+* scp -r /root/backup/2017-11-10_13-01-14/ root@10.10.15.201:/var/lib/mysql
