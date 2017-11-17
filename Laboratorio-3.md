@@ -5,7 +5,7 @@ Pasos a ejecutar en la maquina [MASTER]
 * Se agrega lo siguiente en `/etc/percona-server.conf.d/mysqld.cnf`
 
       log-bin=mysql-bin
-      server-id=1
+      server-id=2
 
 * Se instala XtraBackup de percona
 
@@ -25,6 +25,15 @@ Pasos a ejecutar en la maquina [MASTER]
       GRANT REPLICATION SLAVE ON *.*  TO 'repl'@'10.10.15.201' IDENTIFIED BY 'pass';
 
 Pasos a ejecutar en la mauina [SLAVE]
+
+* Se agrega lo siguiente en `/etc/percona-server.conf.d/mysqld.cnf`
+
+      log-bin=mysql-bin
+      server-id=1
+
+* Se instala XtraBackup de percona
+
+      yum install percona-xtrabackup
 
 * Se verifican la configuracion para el usuario `repl`
 
