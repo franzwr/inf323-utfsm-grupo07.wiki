@@ -5,7 +5,7 @@ Pasos a ejecutar en la maquina [MASTER]
 * Se agrega lo siguiente en `/etc/percona-server.conf.d/mysqld.cnf`
 
       log-bin=mysql-bin
-      server-id=2
+      server-id=1
 
 * Se instala XtraBackup de percona
 
@@ -29,7 +29,7 @@ Pasos a ejecutar en la mauina [SLAVE]
 * Se agrega lo siguiente en `/etc/percona-server.conf.d/mysqld.cnf`
 
       log-bin=mysql-bin
-      server-id=1
+      server-id=2
 
 * Se instala XtraBackup de percona
 
