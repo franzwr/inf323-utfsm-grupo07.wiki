@@ -52,10 +52,10 @@ mysql> SHOW GRANTS;
 1 row in set (0.00 sec)
 
 ```
-* se verifica el contenido sel archivo `xtrabackup_binlog_info` mediante `cat /var/lib/mysql/xtrabackup_binlog_info`
-
+* se verifica el contenido del archivo `xtrabackup_binlog_info`:
 ```
-mysql-bin.000003	1552
+cat /var/lib/mysql/xtrabackup_binlog_info
+ mysql-bin.000003	1552
 
 ```
 * se inicia la replicación
