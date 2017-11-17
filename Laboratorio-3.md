@@ -20,6 +20,8 @@ Pasos a ejecutar en la maquina [MASTER]
 
       scp -r /root/backup/2017-11-10_13-01-14/ root@10.10.15.201:/var/lib/mysql
 
+* Se hace un backup de los archivos contenidos en `/var/lib/mysql` y para luego reemplazarlos por los que estan en la carpeta copiada desde el master
+
 * Se le dan permisos al usuario `repl`
 
       GRANT REPLICATION SLAVE ON *.*  TO 'repl'@'10.10.15.201' IDENTIFIED BY 'pass';
