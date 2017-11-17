@@ -60,13 +60,13 @@ mysql-bin.000003	1552
 ```
 * se inicia la replicación
 
-      CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='pass',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
+      mysql> CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='pass',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
 
-      START SLAVE;
+      mysql> START SLAVE;
 
 * se chequea que todo este ok
 
-      SHOW SLAVE STATUS \G
+      mysql> SHOW SLAVE STATUS \G
          ...
          Slave_IO_Running: Yes
          Slave_SQL_Running: Yes
