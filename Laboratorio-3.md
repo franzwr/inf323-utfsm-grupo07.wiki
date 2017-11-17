@@ -67,5 +67,8 @@ mysql-bin.000003	1552
 * se chequea que todo este ok
 
       SHOW SLAVE STATUS \G
-
+         ...
+         Slave_IO_Running: Yes
+         Slave_SQL_Running: Yes
+         ...
 
