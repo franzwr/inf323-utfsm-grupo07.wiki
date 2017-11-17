@@ -13,7 +13,7 @@ Pasos a ejecutar en la maquina [MASTER]
 
 * Se crea el backup de la base de datos
  
-      innobackupex --user=root --password=passwd /path/to/backupdir
+      innobackupex --user=root --password=passwd /root/backup/
       innobackupex --user=root --password=passwd --apply-log /root/backup/2017-11-10_13-01-14/
 
 * Se copia el backup desde la maquina `master` a la maquina `slave`
@@ -34,11 +34,11 @@ mysql> SHOW GRANTS;
 +----------------------------------------------------------------+
 | Grants for slave_admin@10.10.15.201                            |
 +----------------------------------------------------------------+
-| GRANT REPLICATION SLAVE ON *.* TO 'slave_admin'@'10.10.15.201' |
+| GRANT REPLICATION SLAVE ON *.* TO 'repl'@'10.10.15.201' |
 +----------------------------------------------------------------+
 1 row in set (0.00 sec)
 
-CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl', MASTER_PASSWORD='grupo07opencart',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
+CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl', MASTER_PASSWORD='pass',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
 
 START SLAVE;
 ```
