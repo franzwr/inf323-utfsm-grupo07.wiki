@@ -40,7 +40,15 @@ mysql> SHOW GRANTS;
 +----------------------------------------------------------------+
 1 row in set (0.00 sec)
 
-CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl', MASTER_PASSWORD='pass',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
-
-START SLAVE;
 ```
+* se inicia la replicación
+
+      CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='pass',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
+
+      START SLAVE;
+
+* se chequea que todo este ok
+
+      SHOW SLAVE STATUS \G
+
+
