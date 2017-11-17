@@ -27,7 +27,9 @@ Pasos a ejecutar en la maquina [MASTER]
 Pasos a ejecutar en la mauina [SLAVE]
 
 * Se verifican la configuracion para el usuario `repl`
-*`mysql --host=10.10.15.248 --user=slave_admin --password=pass`
+
+`mysql --host=10.10.15.248 --user=slave_admin --password=pass`
+
 ```
 mysql> SHOW GRANTS;
 
