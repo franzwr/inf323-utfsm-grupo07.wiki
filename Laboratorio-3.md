@@ -211,7 +211,7 @@ cat /var/lib/mysql/xtrabackup_binlog_info
 ```
 * se inicia la replicación
 
-      mysql> CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='grupo07',MASTER_LOG_FILE='mysql-bin.000006',MASTER_LOG_POS=154;
+      mysql> CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='grupo07',MASTER_LOG_FILE='mysql-bin.000006',MASTER_LOG_POS=26156;
 
       mysql> START SLAVE;
 
