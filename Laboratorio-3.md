@@ -174,7 +174,7 @@ Pasos a ejecutar en la maquina [MASTER]
 
 * Se le dan permisos al usuario `repl`
 
-      GRANT REPLICATION SLAVE ON *.*  TO 'repl'@'10.10.15.201' IDENTIFIED BY 'pass';
+      GRANT SUPER, REPLICATION SLAVE ON *.*  TO 'repl'@'10.10.15.201' IDENTIFIED BY 'grupo07';
 
 Pasos a ejecutar en la mauina [SLAVE]
 
@@ -189,17 +189,18 @@ Pasos a ejecutar en la mauina [SLAVE]
 
 * Se verifican la configuracion para el usuario `repl`
 
-`mysql --host=10.10.15.248 --user=slave_admin --password=pass`
+`mysql --host=10.10.15.248 --user=repl --password=grupo07`
 
 ```
 mysql> SHOW GRANTS;
 
 +----------------------------------------------------------------+
-| Grants for slave_admin@10.10.15.201                            |
+| Grants for repl@10.10.15.201                                   |
 +----------------------------------------------------------------+
-| GRANT REPLICATION SLAVE ON *.* TO 'repl'@'10.10.15.201' |
+| GRANT SUPER, REPLICATION SLAVE ON *.* TO 'repl'@'10.10.15.201' |
+| GRANT ALL PRIVILEGES ON `opencart`.* TO 'repl'@'10.10.15.201'  |
 +----------------------------------------------------------------+
-1 row in set (0.00 sec)
+2 rows in set (0.00 sec)
 
 ```
 * se verifica el contenido del archivo `xtrabackup_binlog_info`:
@@ -210,7 +211,7 @@ cat /var/lib/mysql/xtrabackup_binlog_info
 ```
 * se inicia la replicación
 
-      mysql> CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='pass',MASTER_LOG_FILE='mysql-bin.000003',MASTER_LOG_POS=1552;
+      mysql> CHANGE MASTER TO MASTER_HOST='10.10.15.248',MASTER_USER='repl',MASTER_PASSWORD='grupo07',MASTER_LOG_FILE='mysql-bin.000006',MASTER_LOG_POS=154;
 
       mysql> START SLAVE;
 
