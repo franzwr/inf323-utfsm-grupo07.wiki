@@ -223,3 +223,4 @@ cat /var/lib/mysql/xtrabackup_binlog_info
          Slave_SQL_Running: Yes
          ...
 
+***** sudo grep 'temporary password' /var/log/mysqld.log *****
