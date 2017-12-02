@@ -1,3 +1,5 @@
+https://docs.docker.com/engine/userguide/storagedriver/device-mapper-driver/#prerequisites
+
 # 21: Instalar Docker
 Se usa como fuente la documentación oficial de Docker. https://docs.docker.com/engine/installation/linux/docker-ce/centos/
 
