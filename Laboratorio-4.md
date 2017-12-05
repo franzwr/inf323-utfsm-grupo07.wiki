@@ -32,8 +32,30 @@ docker run -d -u root --name jenkins \
     -v /root/jenkins:/var/jenkins_home \
     jenkins:1.651.1-alpine
 ```
+Podemos verificar con `docker ps` si nuestro contenedor esta corriendo
+```
+[root@grupo07-m1 ~]# docker ps
+CONTAINER ID        IMAGE                    COMMAND                  CREATED             STATUS              PORTS                                              NAMES
+78f05c48e224        jenkins:1.651.1-alpine   "/bin/tini -- /usr..."   26 hours ago        Up 16 hours         0.0.0.0:8080->8080/tcp, 0.0.0.0:50000->50000/tcp   jenkins
+```
+
 EL siguiente paso es habilitar la API remota de docker, para esto es necesario exponer los puertos TCP y el socket. Editamos el archivo
 
 `/usr/lib/systemd/system/docker.service`
+y reemplazamos la linea `ExecStart=/usr/bin/dockerd` por `ExecStart=/usr/bin/dockerd -H tcp://172.17.0.1:2376 -H unix:///var/run/docker.sock`
+
+Reiniciamos el daemon y docker
+
+```
+systemctl daemon-reload
+systemctl restart docker.service
+```
+Agregamos el puerto tcp al firewall
+```
+firewall-cmd --permanent zone=public --add-port=2376/tcp
+firewall-cmd --reload
+```
+
+
 
 
