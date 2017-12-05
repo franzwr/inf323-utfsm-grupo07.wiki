@@ -91,13 +91,16 @@ En el paso 2 debemos instalar los plugins de docker y git. Para esto desde el da
 `Administrar jenkins -> Administrar plugins -> Todos los plugins`, donde buscamos los plugins indicados y procedemos a instalarlos.
 
 Finalmente el paso 3 del tutorial indica que debemos cambiar algunos parámetros de la configuración de jenkins.
+
 **Configurar el plugin**
+
 Desde el dashboard vamos a `Administrar jenkins -> Configurar el sistema`, donde al final esta el dropdown agrear nube, donde debemos seleccionar la opción Docker. Realizado este paso se mostraran algunos campos asociados a este que debemos modificar:
 ```
 nombre: docker-agent
 Docker URL: tcp://172.17.0.1:2376
 ```
-** Configurar la imagen **
+**Configurar la imagen**
+
 Usando el dropdown imagen agregamos Docker Template y modificamos los siguientes parametros:
 ```
 Docker image: benhall/dind-jenkins-agent 
