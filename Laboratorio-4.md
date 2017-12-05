@@ -56,7 +56,7 @@ Agregamos el puerto tcp al firewall
 firewall-cmd --permanent zone=public --add-port=2376/tcp
 firewall-cmd --reload
 ```
-El siguiente paso es hacer el proxy pass para en nginx, para esto creamos un nuevo server block
+El siguiente paso es hacer el proxy pass en nginx, para esto creamos un nuevo server block
 `touch /etc/nginx/sites-available/jenkins.conf`
 Lo editamos quedando de la siguiente forma
 ```
