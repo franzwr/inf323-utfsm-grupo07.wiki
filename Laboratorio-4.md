@@ -38,8 +38,9 @@ Podemos verificar con `docker ps` si nuestro contenedor esta corriendo
 CONTAINER ID        IMAGE                    COMMAND                  CREATED             STATUS              PORTS                                              NAMES
 78f05c48e224        jenkins:1.651.1-alpine   "/bin/tini -- /usr..."   26 hours ago        Up 16 hours         0.0.0.0:8080->8080/tcp, 0.0.0.0:50000->50000/tcp   jenkins
 ```
+Antes de continuar con el paso 2 y 3 es necesario realizar algunas configuraciones: 
 
-EL siguiente paso es habilitar la API remota de docker, para esto es necesario exponer los puertos TCP y el socket. Editamos el archivo
+Se debe habilitar la API remota de docker, para esto es necesario exponer los puertos TCP y el socket. Editamos el archivo
 
 `/usr/lib/systemd/system/docker.service`
 y reemplazamos la linea `ExecStart=/usr/bin/dockerd` por `ExecStart=/usr/bin/dockerd -H tcp://172.17.0.1:2376 -H unix:///var/run/docker.sock`
@@ -55,6 +56,56 @@ Agregamos el puerto tcp al firewall
 firewall-cmd --permanent zone=public --add-port=2376/tcp
 firewall-cmd --reload
 ```
+El siguiente paso es hacer el proxy pass para en nginx, para esto creamos un nuevo server block
+`touch /etc/nginx/sites-available/jenkins.conf`
+Lo editamos quedando de la siguiente forma
+```
+server {
+ 
+    listen 80;
+    server_name jenkins.grupo07.mosorio.me;
+     
+    location / {
+      proxy_set_header        Host $host:$server_port;
+      proxy_set_header        X-Real-IP $remote_addr;
+      proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header        X-Forwarded-Proto $scheme;
+ 
+      # Fix the "It appears that your reverse proxy set up is broken" error.
+      proxy_pass          http://204.87.169.125:8080;
+      proxy_read_timeout  90;
+ 
+    }
+  }
+```
+Creamos el link simbólico y reiniciamos nginx 
+```
+# ln -s /etc/nginx/sites-available/jenkins.conf /etc/nginx/sites-enable/jenkins.conf
+# systemctl restart nginx
+```
+Finalmente podemos acceder a jenkins desde http://jenkins.grupo07.mosorio.me/
+
+Una vez hecho lo anterior se puede seguir con el tutorial de kataconda.
+
+En el paso 2 debemos instalar los plugins de docker y git. Para esto desde el dashboard vamos a 
+`Administrar jenkins -> Administrar plugins -> Todos los plugins`, donde buscamos los plugins indicados y procedemos a instalarlos.
+
+Finalmente el paso 3 del tutorial indica que debemos cambiar algunos parámetros de la configuración de jenkins.
+**Configurar el plugin**
+Desde el dashboard vamos a `Administrar jenkins -> Configurar el sistema`, donde al final esta el dropdown agrear nube, donde debemos seleccionar la opción Docker. Realizado este paso se mostraran algunos campos asociados a este que debemos modificar:
+```
+nombre: docker-agent
+Docker URL: tcp://172.17.0.1:2376
+```
+** Configurar la imagen **
+Usando el dropdown imagen agregamos Docker Template y modificamos los siguientes parametros:
+```
+Docker image: benhall/dind-jenkins-agent 
+Remote Filing System Root: /home/jenkins
+Labels: docker-agent
+
+Finalmente guardamos nuestras configuraciones.
+
 
 
 
