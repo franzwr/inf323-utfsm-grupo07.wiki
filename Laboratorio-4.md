@@ -101,12 +101,12 @@ Docker URL: tcp://172.17.0.1:2376
 ```
 **Configurar la imagen**
 
-Usando el dropdown imagen agregamos Docker Template y modificamos los siguientes parametros:
+Usando el dropdown images agregamos Docker template y modificamos los siguientes parámetros:
 ```
 Docker image: benhall/dind-jenkins-agent 
 Remote Filing System Root: /home/jenkins
 Labels: docker-agent
-
+```
 Finalmente guardamos nuestras configuraciones.
 
 
