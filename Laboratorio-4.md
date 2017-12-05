@@ -15,3 +15,25 @@ Para elegir un _storage driver_ se usa como fuente la documentación oficial de 
 
 De acuerdo a esta guía la selección es automática:
 > If multiple storage drivers are supported in your kernel, Docker has a prioritized list of which storage driver to use if no storage driver is explicitly configured, assuming that the prerequisites for that storage driver are met:
+
+# 22 y 25: Levantar jenkins utilizando docker y proxy pass
+
+Fuentes: 
+* https://www.katacoda.com/courses/jenkins/build-docker-images
+* https://success.docker.com/article/How_do_I_enable_the_remote_API_for_dockerd
+* https://wiki.jenkins.io/display/JENKINS/Docker+Plugin
+* https://www.nginx.com/resources/admin-guide/reverse-proxy/
+
+Siguiendo el tutorial provisto por kataconda, el primer paso es cargar el contenedor de jenkins
+
+```
+docker run -d -u root --name jenkins \
+    -p 8080:8080 -p 50000:50000 \
+    -v /root/jenkins:/var/jenkins_home \
+    jenkins:1.651.1-alpine
+```
+EL siguiente paso es habilitar la API remota de docker, para esto es necesario exponer los puertos TCP y el socket. Editamos el archivo
+
+`/usr/lib/systemd/system/docker.service`
+
+
