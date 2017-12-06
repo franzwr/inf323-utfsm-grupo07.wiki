@@ -58,7 +58,7 @@ firewall-cmd --reload
 ```
 El siguiente paso es hacer el proxy pass en nginx, para esto creamos un nuevo server block
 `touch /etc/nginx/sites-available/jenkins.conf`
-Lo editamos quedando de la siguiente forma
+Lo editamos agregando lo siguiente:
 ```
 server {
  
