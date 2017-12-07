@@ -109,7 +109,8 @@ Labels: docker-agent
 ```
 Finalmente guardamos nuestras configuraciones.
 
+23 y 24: Levantar Django y crear imagenes
 
-
+* Se creo un repositorio en DockerHub. El usuario del repositorio es: utfsmgrupo07
 
 
