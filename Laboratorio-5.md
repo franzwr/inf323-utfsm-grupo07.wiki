@@ -96,7 +96,9 @@ services:
 
 # Issue 28: Balanceo de carga
 
-Fuente: http://nginx.org/en/docs/http/load_balancing.html
+Fuentes:
+* http://nginx.org/en/docs/http/load_balancing.html
+* https://nginx.org/en/docs/http/ngx_http_upstream_module.htm
 
 ## Métodos de balanceo
 
