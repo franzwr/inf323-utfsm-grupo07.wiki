@@ -47,16 +47,85 @@ STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 
 Finalmente se ejecuta dentro del container `python manage.py collectstatic` para subir los _assets_ a S3, lo cual se verifica [aquí](http://grupo07.mosorio.me.s3.amazonaws.com/).
 
-# Issue 27:  Django máquina secundario 
+# Issue 27: Django máquina secundario 
+
+Se instala docker y docker-compose con las imágenes correspondientes en la segunda máquina. Para conectar el django en la segunda máquina con la BD en la primera se modifica el `docker-compose.yml`:
+```
+version: '3'
+
+services:
+  web:
+    build: .
+    command: python3 manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/code
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    extra_hosts:
+      - "db:10.10.15.248"
+```
+Y en la primera máquina se autorizan las comunicaciones a través del puerto 5432 y se agrega la conexión a la BD a través de este puerto:
+```
+version: '3'
+
+services:
+  db:
+    image: postgres
+    environment:
+      POSTGRES_DB: django_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: grupo07
+    ports:
+      - "5432:5432"
+  web:
+    build: .
+    command: python3 manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/code
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+```
 
 # Issue 28: Balanceo de carga
 
 Fuente: http://nginx.org/en/docs/http/load_balancing.html
 
-**Métodos de balanceo**
+## Métodos de balanceo
 
 * Round-robin: Las solicitudes a los servidores de aplicación son distribuidas usando el algoritmo Round Robin, es decir hace rotaciones entre los host de manera equitativa.
 * Least Connections: La siguiente solicitud es enviada al servidor con la menor cantidad de conexiones activas.
-* Ip hash: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud.
+* IP hash: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud.
 * Hash: El servidor al cual se envía la solicitud está determinado no por la IP del cliente, si no que por otra llave definida por este.
 
+Se selecciona el método IP Hash. (explicar)
+
+## Procedimiento
+
+Para hacer el balanceo se modifica el archivo `/etc/nginx/sites-enabled/django.conf`:
+```
+upstream django {
+    ip_hash;
+    server 127.0.0.1:8000;
+    server 10.10.15.201:8000;
+}
+
+server {
+    listen 80;
+    server_name django.grupo07.mosorio.me ;
+
+    location / {
+        allow all;
+        proxy_http_version 1.1;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Cluster-Client-Ip $remote_addr;
+        proxy_pass http://django;
+    }
+}
+```
