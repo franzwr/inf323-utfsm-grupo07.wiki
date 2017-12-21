@@ -111,7 +111,7 @@ Fuentes:
 
 El método **IP Hash** es el más conveniente para nuestros propósitos. Dado que debe asegurarse la persistencia de las sesiones, a menos de almacenar las sesiones en una BD relacional o en memoria (como Redis), es necesario usar los métodos Hash o IP Hash para poder asociar a una dada IP siempre el mismo servidor. Hash permite usar llaves alternativas, en base a otros datos, pero como no tenemos otras fuentes de datos en particular IP Hash es la elección.
 
-Con respecto a los parámetros max_fails, slow_start y fai_timeout, tenemos que slow_start no es compatible con ip_hash, por lo que no sera considerado en nuestra configuración. Por otro lado max_fails y fail_timeout, fueron seteados con valores que consideramos razonables, pero es necesario hacer benchmarks para obtener los valores óptimos.
+Con respecto a los parámetros max_fails, slow_start y fail_timeout, tenemos que slow_start no es compatible con ip_hash, por lo que no sera considerado en nuestra configuración. Por otro lado max_fails y fail_timeout, fueron seteados con valores que consideramos razonables, pero es necesario hacer benchmarks para obtener los valores óptimos.
 
 ## Procedimiento
 
