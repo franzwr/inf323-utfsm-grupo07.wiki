@@ -66,7 +66,7 @@ services:
     extra_hosts:
       - "db:10.10.15.248"
 ```
-Y en la primera máquina se autorizan las comunicaciones a través del puerto 5432 y se agrega la conexión a la BD a través de este puerto:
+Y en la primera máquina se autorizan las comunicaciones a través del puerto 5432, sólo en la red privada, y se agrega la conexión a la BD a través de este puerto:
 ```
 version: '3'
 
@@ -98,12 +98,12 @@ Fuente: http://nginx.org/en/docs/http/load_balancing.html
 
 ## Métodos de balanceo
 
-* Round-robin: Las solicitudes a los servidores de aplicación son distribuidas usando el algoritmo Round Robin, es decir hace rotaciones entre los host de manera equitativa.
-* Least Connections: La siguiente solicitud es enviada al servidor con la menor cantidad de conexiones activas.
-* IP hash: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud.
-* Hash: El servidor al cual se envía la solicitud está determinado no por la IP del cliente, si no que por otra llave definida por este.
+* **Round-robin**: Las solicitudes a los servidores de aplicación son distribuidas usando el algoritmo Round Robin, es decir hace rotaciones entre los host de manera equitativa.
+* **Least Connections**: La siguiente solicitud es enviada al servidor con la menor cantidad de conexiones activas. De este modo los servidores menos saturados son los que reciben nuevas solicitudes.
+* **IP hash**: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud. De este modo a una dada IP siempre se le asignará el mismo servidor, evitando que los datos asociados a la sesión se dispersen entre muchos servidores.
+* **Hash**: El servidor al cual se envía la solicitud está determinado no por la IP del cliente, si no que por otra llave definida por este.
 
-Se selecciona el método IP Hash. (explicar)
+El método **IP Hash** es el más conveniente para nuestros propósitos. Dado que debe asegurarse la persistencia de las sesiones, a menos de almacenar las sesiones en una BD relacional o en memoria (como Redis), es necesario usar los métodos Hash o IP Hash para poder asociar a una dada IP siempre el mismo servidor. Hash permite usar llaves alternativas, en base a otros datos, pero como no tenemos otras fuentes de datos en particular IP Hash es la elección.
 
 ## Procedimiento
 
@@ -129,3 +129,4 @@ server {
     }
 }
 ```
+seguido de `service nginx restart`.
