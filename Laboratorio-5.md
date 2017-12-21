@@ -107,7 +107,7 @@ Fuentes:
 * **IP hash**: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud. De este modo a una dada IP siempre se le asignará el mismo servidor, evitando que los datos asociados a la sesión se dispersen entre muchos servidores.
 * **Hash**: El servidor al cual se envía la solicitud está determinado no por la IP del cliente, si no que por otra llave definida por este.
 
-El método **IP Hash** es el más conveniente para nuestros propósitos. Dado que debe asegurarse la persistencia de las sesiones, a menos de almacenar las sesiones en una BD relacional o en memoria (como Redis), es necesario usar los métodos Hash o IP Hash para poder asociar a una dada IP siempre el mismo servidor. Hash permite usar llaves alternativas, en base a otros datos, pero como no tenemos otras fuentes de datos en particular IP Hash es la elección.
+El método **IP Hash** es el más conveniente para nuestros propósitos. Dado que debe asegurarse la persistencia de las sesiones, a menos de almacenar las sesiones en una BD relacional o en memoria (como Redis), es necesario usar los métodos Hash o IP Hash para poder asociar a una dada IP siempre el mismo servidor. Hash permite usar llaves alternativas, en base a otros datos, pero como no tenemos otras fuentes de datos en particular IP Hash es la elección. Con respecto a los parámetros max_fails, slow_start y fai_timeout, tenemos que slow_start no es compatible con ip_hash, por lo que no sera considerado en nuestra configuración, mientras que max_fails y fai_timeout, fueron seteados con valores que consideramos razonables, pero es necesario hacer benchmarks para obtener los valores óptimos.
 
 ## Procedimiento
 
@@ -115,8 +115,9 @@ Para hacer el balanceo se modifica el archivo `/etc/nginx/sites-enabled/django.c
 ```
 upstream django {
     ip_hash;
-    server 127.0.0.1:8000;
-    server 10.10.15.201:8000;
+    server 127.0.0.1:8000 max_fails=4 fail_timeout=5;
+    server 10.10.15.201:8000 max_fails=5 fail_timeout=10;
+
 }
 
 server {
@@ -133,4 +134,5 @@ server {
     }
 }
 ```
+
 seguido de `service nginx restart`.
