@@ -1,3 +1,54 @@
+# Issue 26:  Configuración Django con S3 
+
+Fuente: https://www.caktusgroup.com/blog/2014/11/10/Using-Amazon-S3-to-store-your-Django-sites-static-and-media-files/
+
+Se agregan paquetes necesarios a los requerimientos, se reconstruye la imagen y re-levantan los contenedores.
+
+```
+[root@grupo07-m1 compose-test]# cat requirements.txt 
+ Django>=1.8,<2.0
+ psycopg2
+ django-storages
+ boto3
+[root@grupo07-m1 compose-test]# docker-compose build
+[root@grupo07-m1 compose-test]# docker-compose down
+[root@grupo07-m1 compose-test]# docker-compose up -d
+```
+
+En `settings.py` se agrega el paquete `storages` a `INSTALLED_APPS`.
+
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'storages',
+]
+```
+
+Además se agrega configuración adicional para el paquete `storages`. Se obtienen las llaves de acceso de las variables de entorno, modificando el `docker-compose.yml` para cargar variables de entorno desde un archivo `.env`.
+
+```
+AWS_STORAGE_BUCKET_NAME = 'grupo07.mosorio.me'
+AWS_S3_REGION_NAME = 'us-east-2' 
+AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
+
+# Tell django-storages the domain to use to refer to static files.
+AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
+
+# Tell the staticfiles app to use S3Boto3 storage when writing the collected static files (when
+# you run `collectstatic`).
+STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+```
+
+Finalmente se ejecuta dentro del container `python manage.py collectstatic` para subir los _assets_ a S3, lo cual se verifica [aquí](http://grupo07.mosorio.me.s3.amazonaws.com/).
+
+# Issue 27:  Django máquina secundario 
+
 # Issue 28: Balanceo de carga
 
 Fuente: http://nginx.org/en/docs/http/load_balancing.html
