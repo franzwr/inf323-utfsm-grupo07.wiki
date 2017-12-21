@@ -106,7 +106,7 @@ Fuentes:
 
 * **Round-robin**: Las solicitudes a los servidores de aplicación son distribuidas usando el algoritmo Round Robin, es decir hace rotaciones entre los host de manera equitativa.
 * **Least Connections**: La siguiente solicitud es enviada al servidor con la menor cantidad de conexiones activas. De este modo los servidores menos saturados son los que reciben nuevas solicitudes.
-* **IP hash**: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud. De este modo a una dada IP siempre se le asignará el mismo servidor, evitando que los datos asociados a la sesión se dispersen entre muchos servidores.
+* **IP hash**: Se usa un hash en función de la dirección IP del cliente para determinar qué servidor se debe seleccionar en la próxima solicitud. De este modo a una dada IP siempre se le asignará el mismo servidor, evitando que los datos asociados a la sesión se dispersen entre muchos servidores. Una desventaja es que sólo funciona con HTTP.
 * **Hash**: El servidor al cual se envía la solicitud está determinado no por la IP del cliente, si no que por otra llave definida por este.
 
 El método **IP Hash** es el más conveniente para nuestros propósitos. Dado que debe asegurarse la persistencia de las sesiones, a menos de almacenar las sesiones en una BD relacional o en memoria (como Redis), es necesario usar los métodos Hash o IP Hash para poder asociar a una dada IP siempre el mismo servidor. Hash permite usar llaves alternativas, en base a otros datos, pero como no tenemos otras fuentes de datos en particular IP Hash es la elección.
