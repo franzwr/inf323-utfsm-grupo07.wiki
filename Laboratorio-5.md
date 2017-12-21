@@ -1,6 +1,8 @@
 # Issue 26:  Configuración Django con S3 
 
-Fuente: https://www.caktusgroup.com/blog/2014/11/10/Using-Amazon-S3-to-store-your-Django-sites-static-and-media-files/
+Fuentes:
+* https://www.caktusgroup.com/blog/2014/11/10/Using-Amazon-S3-to-store-your-Django-sites-static-and-media-files/
+* https://docs.docker.com/compose/environment-variables/
 
 Se agregan paquetes necesarios a los requerimientos, se reconstruye la imagen y re-levantan los contenedores.
 
